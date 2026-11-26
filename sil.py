@@ -14,7 +14,7 @@ VERSION = '1.1.0'
 DEFAULTS = dict(approval_days=7, approval_releases=2, approval_batch=5,
                 review_days=30, uncited_releases=5)
 RUNGS = ('prose', 'checklist', 'test', 'probe', 'hook', 'server')
-BEGIN = '<!-- sil-loop-r:begin — gerado por sil.py promote; não editar à mão -->'
+BEGIN = '<!-- sil-loop-r:begin — gerado por sil.py promote; nêo editar à mêo -->'
 END = '<!-- sil-loop-r:end -->'
 
 
@@ -31,7 +31,7 @@ def day(value):
 
 def required(value, label):
     if not isinstance(value, str) or not value.strip():
-        raise ValueError(f'{label} não pode estar vazio.')
+        raise ValueError(f'{label} nêo pode estar vazio.')
     return value.strip()
 
 
@@ -45,7 +45,7 @@ class Ledger:
     @contextlib.contextmanager
     def connect(self, create=False):
         if not create and not self.path.is_file():
-            raise ValueError('Projeto não inicializado. Execute init.')
+            raise ValueError('Projeto nêo inicializado. Execute init.')
         if create:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(self.path, timeout=10)
@@ -55,7 +55,7 @@ class Ledger:
                 if not create:
                     version = self.db.execute('PRAGMA user_version').fetchone()[0]
                     if version != 1:
-                        raise ValueError('Versão de armazenamento não suportada.')
+                        raise ValueError('Versêo de armazenamento nêo suportada.')
                 yield self
         finally:
             self.db.close()
@@ -117,7 +117,7 @@ class Ledger:
         settings = self.meta('config')
         for key, value in updates.items():
             if key not in DEFAULTS or type(value) is not int or value < 1:
-                raise ValueError('Configuração exige inteiros positivos e chaves conhecidas.')
+                raise ValueError('Configuraçêo exige inteiros positivos e chaves conhecidas.')
             settings[key] = value
         if updates:
             self.setmeta('config', settings)
@@ -139,7 +139,7 @@ class Ledger:
     def occurrence(self, title, evidence, cause, correction):
         obj = self.new('occurrence', 'O', dict(title=required(title, 'Título'),
             evidence=required(evidence, 'Evidência'), cause=cause or 'A investigar',
-            correction=correction or 'Não aplicada'))
+            correction=correction or 'Nêo aplicada'))
         self.event('occurrence', obj['id'], obj)
         return obj
 
@@ -155,8 +155,8 @@ class Ledger:
     def decision(self, ident, action, actor, reason, until=None, criterion=None):
         obj = self.get(ident, 'lesson')
         if obj['status'] not in ('proposed', 'deferred', 'trial'):
-            raise ValueError('Lição já decidida; revise a regra ou registre uma nova proposta.')
-        actor = required(actor, 'Responsável pela decisão')
+            raise ValueError('Liçêo já decidida; revise a regra ou registre uma nova proposta.')
+        actor = required(actor, 'Responsável pela decisêo')
         reason = required(reason, 'Justificativa')
         if action in ('trial', 'defer'):
             if not until or day(until) <= self.today:
@@ -166,7 +166,7 @@ class Ledger:
         if action == 'trial':
             required(criterion, 'Critério para avaliar o teste')
         if action not in ('adopt', 'reject', 'trial', 'defer'):
-            raise ValueError('Decisão desconhecida.')
+            raise ValueError('Decisêo desconhecida.')
         if obj['status'] == 'trial' and action in ('trial', 'defer'):
             raise ValueError('Conclua o teste adotando ou rejeitando, com evidências na justificativa.')
         if action in ('adopt', 'trial'):
@@ -209,7 +209,7 @@ class Ledger:
     def cite(self, ident, evidence, caught_by):
         obj = self.get(ident, 'rule')
         if obj['status'] == 'retired':
-            raise ValueError('Regra retirada não recebe novas citações.')
+            raise ValueError('Regra retirada nêo recebe novas citações.')
         citation = dict(day=self.today.isoformat(), evidence=required(evidence, 'Evidência'),
                         caught_by=required(caught_by, 'Quem detectou'), release=self.release_count())
         obj['citations'].append(citation)
@@ -221,11 +221,11 @@ class Ledger:
     def review(self, ident, action, actor, reason, text=None):
         obj = self.get(ident, 'rule')
         if obj['status'] != 'active':
-            raise ValueError('Revisão exige regra permanente ativa; testes são decididos em decide.')
-        actor = required(actor, 'Responsável pela decisão')
-        reason = required(reason, 'Justificativa e evidência da revisão')
+            raise ValueError('Revisêo exige regra permanente ativa; testes sêo decididos em decide.')
+        actor = required(actor, 'Responsável pela decisêo')
+        reason = required(reason, 'Justificativa e evidência da revisêo')
         if action not in ('keep', 'revise', 'retire'):
-            raise ValueError('Ação de revisão desconhecida.')
+            raise ValueError('Açêo de revisêo desconhecida.')
         if action == 'revise':
             obj['text'] = required(text, 'Novo texto')
             obj['verification'] = None
@@ -264,7 +264,7 @@ class Ledger:
             raise ValueError('Informe --rung, --leak ou --binding.')
         if rung is not None and rung not in RUNGS:
             raise ValueError('Degrau desconhecido.')
-        change = dict(actor=required(actor, 'Responsável pela decisão'),
+        change = dict(actor=required(actor, 'Responsável pela decisêo'),
                       reason=required(reason, 'Justificativa'))
         if rung is not None:
             obj['rung'] = change['rung'] = rung
@@ -280,7 +280,7 @@ class Ledger:
         name = name or self.meta('promote_file', 'AGENTS.md')
         path = Path(name)
         if path.is_absolute() or '..' in path.parts or '.sil' in path.parts or not path.name:
-            raise ValueError('Arquivo de instrução deve ser relativo ao projeto e fora de .sil.')
+            raise ValueError('Arquivo de instruçêo deve ser relativo ao projeto e fora de .sil.')
         return path.as_posix(), self.root / path
 
     def render(self):
@@ -288,7 +288,7 @@ class Ledger:
         lines = [BEGIN, '## Regras vinculantes (SIL Loop R)', '']
         for r in rules:
             leak = f"; vazamento: {r['leak']}" if r.get('leak') else ''
-            lines.append(f"- {r['text']} ({r['id']}; escopo: {r['scope']}; proteção: {r.get('rung', 'prose')}{leak})")
+            lines.append(f"- {r['text']} ({r['id']}; escopo: {r['scope']}; proteçêo: {r.get('rung', 'prose')}{leak})")
         if not rules:
             lines.append('- Nenhuma regra vinculante ativa.')
         lines += ['', END]
@@ -299,7 +299,7 @@ class Ledger:
         if starts == ends == 0:
             return None
         if starts != 1 or ends != 1 or text.index(BEGIN) > text.index(END):
-            raise ValueError('Bloco do SIL Loop R corrompido no arquivo de instrução.')
+            raise ValueError('Bloco do SIL Loop R corrompido no arquivo de instruçêo.')
         return text[text.index(BEGIN):text.index(END) + len(END)]
 
     def promotion(self):
@@ -365,9 +365,9 @@ class Ledger:
                 continue
             why = []
             if day(rule['review_due']) <= self.today:
-                why.append('revisão periódica vencida')
+                why.append('revisêo periódica vencida')
             if self.release_count() - max(rule['citation_release'],rule['review_release']) >= config['uncited_releases']:
-                why.append('sem citação na janela de releases')
+                why.append('sem citaçêo na janela de releases')
             for filename, fingerprint in rule['files'].items():
                 try:
                     current = self.snapshot_files([filename])[filename]
@@ -407,10 +407,10 @@ class Ledger:
             raise ValueError('Banco inconsistente.')
         settings = self.meta('config')
         if not isinstance(settings, dict) or set(settings) != set(DEFAULTS):
-            raise ValueError('Configuração incompleta.')
+            raise ValueError('Configuraçêo incompleta.')
         for value in settings.values():
             if type(value) is not int or value < 1:
-                raise ValueError('Configuração inválida.')
+                raise ValueError('Configuraçêo inválida.')
         for x in self.rows('lesson'):
             self.get(x['occurrence'], 'occurrence')
             if x['status'] not in ('proposed','adopted','rejected','trial','deferred'):
@@ -418,21 +418,21 @@ class Ledger:
             if x['status'] in ('trial','deferred'):
                 day(x['due'])
             if x['status'] in ('trial','adopted') and not x['rule']:
-                raise ValueError('Lição aplicada sem regra.')
+                raise ValueError('Liçêo aplicada sem regra.')
             if x['rule']:
                 r = self.get(x['rule'], 'rule')
                 if r['lesson'] != x['id']:
-                    raise ValueError('Vínculo entre lição e regra inconsistente.')
+                    raise ValueError('Vínculo entre liçêo e regra inconsistente.')
         for x in self.rows('rule'):
             self.get(x['lesson'], 'lesson')
             if x['status'] not in ('active','trial','retired'):
                 raise ValueError('Status de regra desconhecido.')
             day(x['review_due'])
             if x.get('rung', 'prose') not in RUNGS or type(x.get('binding', False)) is not bool:
-                raise ValueError(f"Proteção inválida: {x['id']}")
+                raise ValueError(f"Proteçêo inválida: {x['id']}")
         promote_file = self.meta('promote_file')
         if promote_file is not None and not isinstance(promote_file, str):
-            raise ValueError('Arquivo de promoção inválido.')
+            raise ValueError('Arquivo de promoçêo inválido.')
         return True
 
     def export(self):
@@ -446,7 +446,7 @@ class Ledger:
 def parser():
     p = argparse.ArgumentParser(description='SIL Loop R — aprendizado local com decisões rastreáveis')
     p.add_argument('--version', action='version', version=VERSION)
-    p.add_argument('--project', default='.', help='Raiz do projeto (padrão: diretório atual)')
+    p.add_argument('--project', default='.', help='Raiz do projeto (padrêo: diretório atual)')
     sub = p.add_subparsers(dest='cmd', required=True)
     sub.add_parser('init', help='Inicializar armazenamento; preserva instruções existentes')
     c = sub.add_parser('config', help='Consultar ou alterar frequências')
@@ -458,7 +458,7 @@ def parser():
     c = sub.add_parser('lesson', help='Propor aprendizado ligado a uma ocorrência')
     c.add_argument('--occurrence', required=True); c.add_argument('--proposal', required=True)
     c.add_argument('--scope', required=True); c.add_argument('--watch', action='append', default=[])
-    c = sub.add_parser('decide', help='Registrar decisão humana explícita')
+    c = sub.add_parser('decide', help='Registrar decisêo humana explícita')
     c.add_argument('id'); c.add_argument('action', choices=['adopt','reject','trial','defer'])
     c.add_argument('--approved-by', required=True); c.add_argument('--reason', required=True)
     c.add_argument('--until'); c.add_argument('--criterion')
@@ -469,21 +469,21 @@ def parser():
     c = sub.add_parser('review', help='Manter, revisar ou retirar regra permanente')
     c.add_argument('id'); c.add_argument('action', choices=['keep','revise','retire'])
     c.add_argument('--approved-by', required=True); c.add_argument('--reason', required=True); c.add_argument('--text')
-    c = sub.add_parser('verify', help='Registrar evidências de testes executados; não executa comandos')
+    c = sub.add_parser('verify', help='Registrar evidências de testes executados; nêo executa comandos')
     c.add_argument('id'); c.add_argument('--positive', required=True)
     c.add_argument('--negative', required=True); c.add_argument('--evidence', required=True)
-    c = sub.add_parser('enforce', help='Registrar degrau de proteção, vazamento e se a regra é vinculante')
+    c = sub.add_parser('enforce', help='Registrar degrau de proteçêo, vazamento e se a regra é vinculante')
     c.add_argument('id'); c.add_argument('--rung', choices=RUNGS); c.add_argument('--leak')
     c.add_argument('--binding', choices=['yes','no'])
     c.add_argument('--approved-by', required=True); c.add_argument('--reason', required=True)
-    c = sub.add_parser('promote', help='Mostrar (ou gravar com --write) o bloco de regras vinculantes no arquivo de instrução')
-    c.add_argument('--file', help='Relativo ao projeto (padrão: o último usado, ou AGENTS.md)')
+    c = sub.add_parser('promote', help='Mostrar (ou gravar com --write) o bloco de regras vinculantes no arquivo de instruçêo')
+    c.add_argument('--file', help='Relativo ao projeto (padrêo: o último usado, ou AGENTS.md)')
     c.add_argument('--write', action='store_true')
-    c = sub.add_parser('context', help='Consultar regras ativas e experimentais para a sessão')
-    c.add_argument('--brief', action='store_true', help='Texto curto para hook de início de sessão')
+    c = sub.add_parser('context', help='Consultar regras ativas e experimentais para a sessêo')
+    c.add_argument('--brief', action='store_true', help='Texto curto para hook de início de sessêo')
     for name, help_text in [('status','Consultar pendências e revisões'),
-        ('request','Preparar lote de aprovação e registrar lembrete'),
-        ('check','Sair com 1 se houver pendências vencidas, revisões ou promoção desatualizada; 2 em erro'),
+        ('request','Preparar lote de aprovaçêo e registrar lembrete'),
+        ('check','Sair com 1 se houver pendências vencidas, revisões ou promoçêo desatualizada; 2 em erro'),
         ('export','Exportar todos os dados e histórico em JSON')]:
         sub.add_parser(name, help=help_text)
     return p
@@ -497,9 +497,9 @@ def brief(result):
     if not result['rules']:
         lines.append('- Nenhuma regra ativa ou experimental.')
     if result['overdue'] or result['reviews']:
-        lines.append(f"Pendências: {len(result['overdue'])} decisão(ões) vencida(s), {len(result['reviews'])} revisão(ões). Execute status.")
+        lines.append(f"Pendências: {len(result['overdue'])} decisêo(ões) vencida(s), {len(result['reviews'])} revisêo(ões). Execute status.")
     if not result['promotion']['in_sync']:
-        lines.append(f"Promoção: {result['promotion']['problem']}.")
+        lines.append(f"Promoçêo: {result['promotion']['problem']}.")
     return '\n'.join(lines)
 
 

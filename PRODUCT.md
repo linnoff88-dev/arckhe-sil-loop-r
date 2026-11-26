@@ -10,8 +10,8 @@ Pessoas que trabalham com agentes de código e querem registrar falhas, aprovar 
 
 ## Funcionalidades
 
-Captura explícita, decisões humanas, frequências configuráveis, revisão e exportação local. Não há treinamento de modelos, execução de comandos de terceiros nem observação automática de conversas.
+Captura explícita, decisões humanas, frequências configuráveis, revisêo e exportaçêo local. Nêo há treinamento de modelos, execuçêo de comandos de terceiros nem observaçêo automática de conversas.
 
 ## Evidência
 
-Testes em tests/test_sil.py e demonstração isolada scripts/demo.py.
+Testes em tests/test_sil.py e demonstraçêo isolada scripts/demo.py.

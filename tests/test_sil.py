@@ -32,7 +32,7 @@ class Base(unittest.TestCase):
 
     def adopt(self, watch=()):
         lesson = self.proposal(watch)
-        return self.call('decision', lesson['id'], 'adopt', 'Pessoa', 'Decisão explícita')['rule']
+        return self.call('decision', lesson['id'], 'adopt', 'Pessoa', 'Decisêo explícita')['rule']
 
 
 class LoopTest(Base):
@@ -98,7 +98,7 @@ class LoopTest(Base):
         self.assertEqual(self.call('rows','rule')[0]['status'],'trial')
         self.loop.today=date(2026,10,8)
         self.assertIn(x['id'],self.call('status')['overdue'])
-        self.call('decision',x['id'],'reject','Pessoa','teste não ajudou')
+        self.call('decision',x['id'],'reject','Pessoa','teste nêo ajudou')
         self.assertEqual(self.call('rows','rule')[0]['status'],'retired')
 
     def test_trial_adopt_reuses_rule_and_history(self):
@@ -117,7 +117,7 @@ class LoopTest(Base):
         self.call('verify','R0001','válido passou','inválido bloqueou','log')
         for n in range(5): self.call('release',str(n),'commit')
         file.write_text('after')
-        self.call('decision',x['id'],'adopt','Pessoa','nova configuração avaliada')
+        self.call('decision',x['id'],'adopt','Pessoa','nova configuraçêo avaliada')
         self.assertIsNone(self.call('get','R0001')['verification'])
         self.assertEqual(self.call('status')['reviews'],[])
 
@@ -137,7 +137,7 @@ class LoopTest(Base):
         self.assertEqual(self.call('status')['reviews'],[])
         file.write_text('new')
         self.assertIn('arquivo alterado',self.call('status')['reviews'][0]['reasons'][0])
-        self.call('review',rule,'keep','Pessoa','nova configuração validada')
+        self.call('review',rule,'keep','Pessoa','nova configuraçêo validada')
         self.assertEqual(self.call('status')['reviews'],[])
         file.unlink()
         self.assertIn('indisponível',self.call('status')['reviews'][0]['reasons'][0])
@@ -150,7 +150,7 @@ class LoopTest(Base):
         for n in range(5): self.call('release',str(n),'commit')
         self.assertTrue(self.call('status')['reviews'])
         self.assertEqual(self.call('get',rule)['status'],'active')
-        self.call('review',rule,'keep','Pessoa','proteção de erro raro e grave')
+        self.call('review',rule,'keep','Pessoa','proteçêo de erro raro e grave')
         self.assertEqual(self.call('status')['reviews'],[])
 
     def test_citation_does_not_reset_periodic_review(self):
@@ -230,16 +230,16 @@ class PromotionTest(Base):
         self.assertFalse((self.root/'AGENTS.md').exists())
         self.call('promote', None, True)
         text = (self.root/'AGENTS.md').read_text()
-        self.assertIn(f'{rule}; escopo: testes HTTP; proteção: hook; vazamento: git push --no-verify', text)
+        self.assertIn(f'{rule}; escopo: testes HTTP; proteçêo: hook; vazamento: git push --no-verify', text)
         self.assertEqual(self.cli('check')[0], 0)
         self.assertFalse(self.call('promote', None, True)['changed'])
 
     def test_promote_preserves_existing_instructions(self):
-        (self.root/'AGENTS.md').write_text('# Projeto\n\nInstrução existente.\n')
+        (self.root/'AGENTS.md').write_text('# Projeto\n\nInstruçêo existente.\n')
         self.bound()
         self.call('promote', None, True)
         text = (self.root/'AGENTS.md').read_text()
-        self.assertTrue(text.startswith('# Projeto\n\nInstrução existente.\n\n'))
+        self.assertTrue(text.startswith('# Projeto\n\nInstruçêo existente.\n\n'))
         self.call('review', 'R0001', 'revise', 'Pessoa', 'texto melhor', 'Validar a porta antes do servidor')
         self.assertFalse(self.call('status')['promotion']['in_sync'])
         self.call('promote', None, True)
@@ -247,14 +247,14 @@ class PromotionTest(Base):
         self.assertIn('Validar a porta antes do servidor', text)
         self.assertNotIn('Abortar se porta ocupada', text)
         self.assertEqual(text.count('sil-loop-r:begin'), 1)
-        self.assertIn('Instrução existente.', text)
+        self.assertIn('Instruçêo existente.', text)
 
     def test_mutation_edited_or_broken_block_fails_closed(self):
         self.bound()
         self.call('promote', None, True)
         path = self.root/'AGENTS.md'
         good = path.read_text()
-        path.write_text(good.replace('proteção: hook', 'proteção: prose'))
+        path.write_text(good.replace('proteçêo: hook', 'proteçêo: prose'))
         self.assertEqual(self.cli('check')[0], 1)
         path.write_text(good.replace('<!-- sil-loop-r:end -->', ''))
         self.assertIn('corrompido', self.call('status')['promotion']['problem'])
@@ -268,7 +268,7 @@ class PromotionTest(Base):
     def test_retired_and_unbound_rules_leave_block(self):
         rule = self.bound()
         self.call('promote', None, True)
-        self.call('enforce', rule, 'Pessoa', 'não precisa estar em toda sessão', None, None, False)
+        self.call('enforce', rule, 'Pessoa', 'nêo precisa estar em toda sessêo', None, None, False)
         self.assertFalse(self.call('status')['promotion']['in_sync'])
         self.call('promote', None, True)
         text = (self.root/'AGENTS.md').read_text()
@@ -302,7 +302,7 @@ class PromotionTest(Base):
         code, out = self.cli('context', '--brief')
         self.assertEqual(code, 0)
         self.assertIn('R0001 [ativa] Abortar se porta ocupada', out)
-        self.assertIn('Promoção: bloco ausente', out)
+        self.assertIn('Promoçêo: bloco ausente', out)
 
     def test_v10_storage_without_new_fields_still_works(self):
         rule = self.adopt()
