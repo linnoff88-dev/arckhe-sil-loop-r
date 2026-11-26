@@ -4,7 +4,7 @@
 
 Framework local para transformar incidentes en aprendizajes revisables: registra evidencias, propone mejoras, decide en lote y controla la validez de las reglas.
 
-[Guía de uso](https://inematds.github.io/sil-loop-r/guia/es/) · [Arquitectura y decisiones (en portugués)](docs/architecture.md) · [Skill (en portugués)](skills/sil-loop-r/SKILL.md)
+[Guía de uso](https://linnoff88-dev.github.io/arckhe-/guia/es/) · [Arquitectura y decisiones (en portugués)](docs/architecture.md) · [Skill (en portugués)](skills/sil-loop-r/SKILL.md)
 
 🎬 Video: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
@@ -23,7 +23,7 @@ Framework local para transformar incidentes en aprendizajes revisables: registra
 Requiere Python 3.10 o posterior y Git para clonar. No exige servidor, cuenta ni clave.
 
 ```bash
-git clone https://github.com/inematds/sil-loop-r.git
+git clone https://github.com/linnoff88-dev/sil-loop-r.git
 cd sil-loop-r
 python3 sil.py --help
 python3 scripts/demo.py

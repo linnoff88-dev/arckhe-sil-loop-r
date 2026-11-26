@@ -10,7 +10,7 @@
 
 Framework local para transformar ocorrêÂªncias em aprendizados revisêÂ¡veis: registre evidêÂªncias, proponha melhorias, decida em lote e acompanhe a validade das regras.
 
-[Guia de uso](https://inematds.github.io/sil-loop-r/guia/) êÂ· [Arquitetura e decisêÂµes](docs/architecture.md) êÂ· [Skill](skills/sil-loop-r/SKILL.md)
+[Guia de uso](https://linnoff88-dev.github.io/arckhe-/guia/) êÂ· [Arquitetura e decisêÂµes](docs/architecture.md) êÂ· [Skill](skills/sil-loop-r/SKILL.md)
 
 ê°Å¸Å½Â¬ VêÂ­deo: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
@@ -29,7 +29,7 @@ Framework local para transformar ocorrêÂªncias em aprendizados revisêÂ�
 Requer Python 3.10 ou mais recente e Git para clonar. NêÂ£o exige servidor, conta ou chave.
 
 ```bash
-git clone https://github.com/inematds/sil-loop-r.git
+git clone https://github.com/linnoff88-dev/sil-loop-r.git
 cd sil-loop-r
 python3 sil.py --help
 python3 scripts/demo.py
