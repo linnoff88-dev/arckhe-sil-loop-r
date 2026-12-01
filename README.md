@@ -1,4 +1,4 @@
-[![arckhe-sil-loop-r — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/index.html)
+[![arckhe-sil-loop-r — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sil-loop-r/)
 
 # SIL Loop R
 
@@ -6,7 +6,7 @@
 
 Framework local para transformar ocorrências em aprendizados revisáveis: registre evidências, proponha melhorias, decida em lote e acompanhe a validade das regras.
 
-[Guia de uso](https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/index.html) · [Arquitetura e decisões](docs/architecture.md) · [Skill](skills/arckhe-sil-loop-r/SKILL.md)
+[Guia de uso](https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/) · [Arquitetura e decisões](docs/architecture.md) · [Skill](skills/arckhe-sil-loop-r/SKILL.md)
 
 🎬 Vídeo: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
