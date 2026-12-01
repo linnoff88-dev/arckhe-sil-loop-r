@@ -4,7 +4,7 @@
 
 A local framework for turning occurrences into lessons you can review: record evidence, propose improvements, decide in batches, and track whether rules remain valid.
 
-[Usage guide](https://linnoff88-dev.github.io/arckhe-/guia/en/) · [Architecture and decisions (in Portuguese)](docs/architecture.md) · [Skill (in Portuguese)](skills/arckhe-sil-loop-r/SKILL.md)
+[Usage guide](https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/en/) · [Architecture and decisions (in Portuguese)](docs/architecture.md) · [Skill (in Portuguese)](skills/arckhe-sil-loop-r/SKILL.md)
 
 🎬 Video: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
@@ -23,7 +23,7 @@ A local framework for turning occurrences into lessons you can review: record ev
 Requires Python 3.10 or later and Git to clone. No server, account, or key is required.
 
 ```bash
-git clone https://github.com/linnoff88-dev/sil-loop-r.git
+git clone https://github.com/linnoff88-dev/arckhe-sil-loop-r.git
 cd sil-loop-r
 python3 sil.py --help
 python3 scripts/demo.py

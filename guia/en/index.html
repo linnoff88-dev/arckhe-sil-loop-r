@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIL Loop R — Learning that stays under review</title>
 <meta name="description" content="Local framework with a CLI and skill to record failures, approve lessons in batches, and review potentially outdated rules. Python, no APIs.">
-<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/es/">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -45,7 +46,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora,system-ui,sans-serif}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora,system-ui,sans-serif}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -77,7 +78,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -95,20 +96,20 @@
 
 :focus-visible{outline:3px solid var(--amb);outline-offset:4px}section{scroll-margin-top:80px}.hero .wrap>*{min-width:0}nav .wrap{gap:12px}nav .links{gap:12px}.hero h1{max-width:15ch} .hero .card p{margin:12px 0}.grid>*{min-width:0}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}.field input{width:90px;padding:10px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--txt);font:inherit}output{display:block;padding:18px 0;font-weight:600;color:var(--amb)}body.light nav{background:var(--bg)}@media(min-width:521px) and (max-width:1000px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}nav .links{margin-left:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<nav><div class="wrap"><a class="brand" href="#top">↻ SIL Loop R</a><span class="sep">|</span><span class="clubpro"><a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a><span class="sep">-</span><a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a></span><div class="links"><a class="sec" href="#fluxo">The cycle</a><a class="sec" href="#guia">Get started</a><a class="sec" href="#frequencia">Frequency</a><span class="lang"><a href="../" lang="pt-BR">PT</a><a class="on" href="./" lang="en">EN</a><a href="../es/" lang="es">ES</a></span><button class="tgl" id="themeToggle" aria-label="Toggle theme">☀</button><a class="btn" href="https://github.com/linnoff88-dev/sil-loop-r">GitHub</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top">↻ SIL Loop R</a><span class="sep">|</span><span class="clubpro"><a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a><span class="sep">-</span><a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a></span><div class="links"><a class="sec" href="#fluxo">The cycle</a><a class="sec" href="#guia">Get started</a><a class="sec" href="#frequencia">Frequency</a><span class="lang"><a href="../" lang="pt-BR">PT</a><a class="on" href="./" lang="en">EN</a><a href="../es/" lang="es">ES</a></span><button class="tgl" id="themeToggle" aria-label="Toggle theme">☀</button><a class="btn" href="https://github.com/linnoff88-dev/arckhe-sil-loop-r">GitHub</a></div></div></nav>
 <main><header class="hero" id="top"><div class="wrap"><div><h1>Turn failures into <span class="amb">lessons you can review.</span></h1><p class="lead">Your agent records and proposes. You decide what stays. SIL tracks deadlines, changes, and evidence.</p><div class="cta"><a class="btn" href="#guia">Try the kit</a><a class="btn ghost" href="#frequencia">Understand approvals</a></div></div><aside class="card" aria-label="Default review policy"><h2>A rule needs to keep making sense.</h2><p><strong>7 days · 2 releases · 5 proposals</strong><br>Reaching any of these thresholds triggers the next approval batch.</p><p><strong>30 days until review</strong><br>Changed files and rules without citations also need attention.</p><p>Configurable values. Silence never approves a proposal.</p></aside></div></header>
 
 <section id="video"><div class="wrap">
   <span class="chip">Video</span>
   <h2>Watch the explainer</h2>
   <p class="sub">The project explained in a few minutes.</p>
-  <div style="position:relative;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line,#272730)"><iframe src="https://www.youtube.com/embed/Y7VrT6ljwlM" title="Watch the explainer" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
+  <div style="position:relative;width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line,#26263a)"><iframe src="https://www.youtube.com/embed/Y7VrT6ljwlM" title="Watch the explainer" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
 </div></section>
 
 <section id="oque"><div class="wrap"><h2>A local kit under your control</h2><p class="sub">CLI, skill, and templates for projects that work with coding agents. No server, account, or API calls.</p><div class="grid g3"><article class="card"><h3>Capture with evidence</h3><p>Separate what happened, the suspected cause, and the proposed improvement. Each lesson links to its occurrence.</p></article><article class="card"><h3>Decide in batches</h3><p>Adopt, try, defer until a date, or reject. Frequency is adjustable and every decision stays in the history.</p></article><article class="card"><h3>Reassess validity</h3><p>Time and changes flag potentially outdated rules. A person decides whether to keep, revise, or retire them.</p></article></div></div></section>
 <section id="fluxo"><div class="wrap"><h2>From fact to rule, with explicit steps</h2><p class="sub">The agent can capture occurrences during authorized work. Making a rule permanent requires an explicit decision.</p><div class="flow"><span>Occurrence</span><span class="arr">→</span><span>Proposal</span><span class="arr">→</span><span>Decision</span><span class="arr">→</span><span>Rule</span><span class="arr">→</span><span>Promotion</span><span class="arr">→</span><span>Review</span></div><p>The framework does not train models or monitor conversations on its own. The skill guides the agent to check context at the start, capture failures during work, and check pending items before finishing.</p></div></section>
 <section id="guia"><div class="wrap"><h2>Try it before integrating</h2><p class="sub">Python 3.10+ and Git are enough. The demo uses a temporary project with clearly labeled fictional records and removes it when finished.</p>
-<div class="step"><div class="b">1</div><div><h3>Download and run the demo</h3><pre>git clone https://github.com/linnoff88-dev/sil-loop-r.git
+<div class="step"><div class="b">1</div><div><h3>Download and run the demo</h3><pre>git clone https://github.com/linnoff88-dev/arckhe-sil-loop-r.git
 cd sil-loop-r
 python3 scripts/demo.py
 python3 -m unittest discover -s tests -v</pre><p>The demo walks through capture, fictional approval, review, and retirement. It does not modify your other projects.</p></div></div>
@@ -142,7 +143,7 @@ python3 sil.py --project /caminho/do/projeto review R0001 keep \
 python3 sil.py --project /path/to/project promote --write</pre></div></section>
 <section id="skill"><div class="wrap"><h2>Bring the method to your agent</h2><p class="sub">The skill ships with the code and can be read directly or optionally installed in your chosen assistant. This project does not install it for you.</p><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-sil-loop-r/blob/main/skills/arckhe-sil-loop-r/SKILL.md">Read the skill (in Portuguese)</a><p>The agent captures facts and prepares decisions. You control permanent rules. Changes to instructions, hooks, and code require authorized scope.</p></div></section>
 <section id="limites"><div class="wrap"><h2>What version 1.1 checks</h2><p>The CLI validates states and references, calculates deadlines, and compares associated files. Reviewing meaning depends on a person or an agent working with evidence.</p><p>The verify command stores results from tests already run. It does not execute commands or certify reports. The approver name is declared, not authenticated.</p><p>Data is stored in .sil/state.sqlite3. Ignore this folder in the consuming project’s Git repository and review exports before sharing. There is no cloud sync, admin interface, or notification delivery.</p><p><a href="https://github.com/linnoff88-dev/arckhe-sil-loop-r/blob/main/docs/architecture.md">Read the architecture and decisions (in Portuguese)</a> · <a href="https://github.com/linnoff88-dev/arckhe-sil-loop-r/blob/main/README.en.md">Full documentation</a></p></div></section>
-</main><footer><div class="wrap"><span class="pill">Python 3.10+</span><span class="pill">SQLite</span><span class="pill">MIT</span><p>SIL Loop R · v1.1.0 · <a href="https://github.com/linnoff88-dev/sil-loop-r">GitHub</a> · <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p></div></footer>
+</main><footer><div class="wrap"><span class="pill">Python 3.10+</span><span class="pill">SQLite</span><span class="pill">MIT</span><p>SIL Loop R · v1.1.0 · <a href="https://github.com/linnoff88-dev/arckhe-sil-loop-r">GitHub</a> · <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p></div></footer>
 <script>
 const themeButton=document.getElementById('themeToggle');
 try{document.body.classList.toggle('light',localStorage.getItem('sil-theme')==='light')}catch{}
