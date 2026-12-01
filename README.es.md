@@ -4,7 +4,7 @@
 
 Framework local para transformar incidentes en aprendizajes revisables: registra evidencias, propone mejoras, decide en lote y controla la validez de las reglas.
 
-[Guía de uso](https://linnoff88-dev.github.io/arckhe-/guia/es/) · [Arquitectura y decisiones (en portugués)](docs/architecture.md) · [Skill (en portugués)](skills/sil-loop-r/SKILL.md)
+[Guía de uso](https://linnoff88-dev.github.io/arckhe-/guia/es/) · [Arquitectura y decisiones (en portugués)](docs/architecture.md) · [Skill (en portugués)](skills/arckhe-sil-loop-r/SKILL.md)
 
 🎬 Video: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
@@ -87,7 +87,7 @@ python3 sil.py --project /caminho/do/projeto review R0001 keep \
 
 ## Cómo participa el agente
 
-Lee o instala voluntariamente [skills/sil-loop-r/SKILL.md (en portugués)](skills/sil-loop-r/SKILL.md) en tu asistente. Al inicio, consulta `context`; durante el trabajo, registra incidentes y propone lecciones; al finalizar, consulta `status` y presenta las aprobaciones vencidas. El framework no observa conversaciones por su cuenta ni entrena modelos.
+Lee o instala voluntariamente [skills/arckhe-sil-loop-r/SKILL.md (en portugués)](skills/arckhe-sil-loop-r/SKILL.md) en tu asistente. Al inicio, consulta `context`; durante el trabajo, registra incidentes y propone lecciones; al finalizar, consulta `status` y presenta las aprobaciones vencidas. El framework no observa conversaciones por su cuenta ni entrena modelos.
 
 Las reglas no modifican código, hooks ni CI. El archivo de instrucciones solo cambia cuando ejecutas `promote --write` (sección siguiente). Una regla nueva no puede sustituir las instrucciones de mayor prioridad del usuario.
 

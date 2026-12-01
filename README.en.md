@@ -4,7 +4,7 @@
 
 A local framework for turning occurrences into lessons you can review: record evidence, propose improvements, decide in batches, and track whether rules remain valid.
 
-[Usage guide](https://linnoff88-dev.github.io/arckhe-/guia/en/) · [Architecture and decisions (in Portuguese)](docs/architecture.md) · [Skill (in Portuguese)](skills/sil-loop-r/SKILL.md)
+[Usage guide](https://linnoff88-dev.github.io/arckhe-/guia/en/) · [Architecture and decisions (in Portuguese)](docs/architecture.md) · [Skill (in Portuguese)](skills/arckhe-sil-loop-r/SKILL.md)
 
 🎬 Video: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
@@ -87,7 +87,7 @@ python3 sil.py --project /caminho/do/projeto review R0001 keep \
 
 ## How the agent participates
 
-Read or optionally install [skills/sil-loop-r/SKILL.md (in Portuguese)](skills/sil-loop-r/SKILL.md) in your assistant. At the start, it checks `context`; during work, it records occurrences and proposes lessons; before finishing, it checks `status` and presents overdue approvals. The framework does not monitor conversations on its own or train models.
+Read or optionally install [skills/arckhe-sil-loop-r/SKILL.md (in Portuguese)](skills/arckhe-sil-loop-r/SKILL.md) in your assistant. At the start, it checks `context`; during work, it records occurrences and proposes lessons; before finishing, it checks `status` and presents overdue approvals. The framework does not monitor conversations on its own or train models.
 
 Rules do not change code, hooks, or CI. The instruction file only changes when you run `promote --write` (next section). A new rule cannot override the user’s higher-priority instructions.
 

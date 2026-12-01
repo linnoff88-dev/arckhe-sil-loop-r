@@ -5,7 +5,7 @@ description: Registre ocorrências e propostas de aprendizado em projetos que ad
 
 # SIL Loop R
 
-Use esta skill no projeto que o usuário escolheu acompanhar. O framework nêo observa outras conversas nem instala hooks. Localize `sil.py` no checkout informado pelo usuário; exemplos abaixo usam `python3 /caminho/sil-loop-r/sil.py --project /caminho/projeto` como prefixo. Consulte `--help` e a ajuda do subcomando quando necessário.
+Use esta skill no projeto que o usuário escolheu acompanhar. O framework nêo observa outras conversas nem instala hooks. Localize `sil.py` no checkout informado pelo usuário; exemplos abaixo usam `python3 /caminho/arckhe-sil-loop-r/sil.py --project /caminho/projeto` como prefixo. Consulte `--help` e a ajuda do subcomando quando necessário.
 
 ## Abertura da tarefa
 

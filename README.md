@@ -1,8 +1,8 @@
 ï»¿# SIL Loop R
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -10,7 +10,7 @@
 
 Framework local para transformar ocorrêÂªncias em aprendizados revisêÂ¡veis: registre evidêÂªncias, proponha melhorias, decida em lote e acompanhe a validade das regras.
 
-[Guia de uso](https://linnoff88-dev.github.io/arckhe-/guia/) êÂ· [Arquitetura e decisêÂµes](docs/architecture.md) êÂ· [Skill](skills/sil-loop-r/SKILL.md)
+[Guia de uso](https://linnoff88-dev.github.io/arckhe-/guia/) êÂ· [Arquitetura e decisêÂµes](docs/architecture.md) êÂ· [Skill](skills/arckhe-sil-loop-r/SKILL.md)
 
 ê°Å¸Å½Â¬ VêÂ­deo: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
@@ -93,7 +93,7 @@ python3 sil.py --project /caminho/do/projeto review R0001 keep \
 
 ## Como o agente participa
 
-Leia ou instale voluntariamente [skills/sil-loop-r/SKILL.md](skills/sil-loop-r/SKILL.md) no seu assistente. No comeêÂ§o, ele consulta `context`; durante o trabalho, registra ocorrêÂªncias e propêÂµe liêÂ§êÂµes; no fechamento, consulta `status` e apresenta aprovaêÂ§êÂµes vencidas. O framework nêÂ£o observa conversas por conta prêÂ³pria nem treina modelos.
+Leia ou instale voluntariamente [skills/arckhe-sil-loop-r/SKILL.md](skills/arckhe-sil-loop-r/SKILL.md) no seu assistente. No comeêÂ§o, ele consulta `context`; durante o trabalho, registra ocorrêÂªncias e propêÂµe liêÂ§êÂµes; no fechamento, consulta `status` e apresenta aprovaêÂ§êÂµes vencidas. O framework nêÂ£o observa conversas por conta prêÂ³pria nem treina modelos.
 
 Regras nêÂ£o alteram cêÂ³digo, hooks ou CI. O arquivo de instruêÂ§êÂ£o sêÂ³ muda quando vocêÂª executa `promote --write` (prêÂ³xima seêÂ§êÂ£o). Uma regra nova nêÂ£o pode substituir as instruêÂ§êÂµes de maior prioridade do usuêÂ¡rio.
 
@@ -134,6 +134,6 @@ CêÂ³digo e documentaêÂ§êÂ£o autorais sob MIT. Materiais privados 
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
