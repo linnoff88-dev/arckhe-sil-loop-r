@@ -6,7 +6,7 @@
 
 Framework local para transformar ocorrências em aprendizados revisáveis: registre evidências, proponha melhorias, decida em lote e acompanhe a validade das regras.
 
-[Guia de uso](https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/) · [Arquitetura e decisões](docs/architecture.md) · [Skill](skills/arckhe-sil-loop-r/SKILL.md)
+[Guia de uso](https://linnoff88-dev.github.io/arckhe-sil-loop-r/guia/) · [Arquitetura e decisões](docs/architecture.md) · [Skill](https://linnoff88-dev.github.io/arckhe-sil-loop-r/)
 
 🎬 Vídeo: https://www.youtube.com/shorts/Y7VrT6ljwlM
 
@@ -89,7 +89,7 @@ python3 sil.py --project /caminho/do/projeto review R0001 keep \
 
 ## Como o agente participa
 
-Leia ou instale voluntariamente [skills/arckhe-sil-loop-r/SKILL.md](skills/arckhe-sil-loop-r/SKILL.md) no seu assistente. No começo, ele consulta `context`; durante o trabalho, registra ocorrências e propõe lições; no fechamento, consulta `status` e apresenta aprovações vencidas. O framework não observa conversas por conta própria nem treina modelos.
+Leia ou instale voluntariamente [https://linnoff88-dev.github.io/arckhe-sil-loop-r/](https://linnoff88-dev.github.io/arckhe-sil-loop-r/) no seu assistente. No começo, ele consulta `context`; durante o trabalho, registra ocorrências e propõe lições; no fechamento, consulta `status` e apresenta aprovações vencidas. O framework não observa conversas por conta própria nem treina modelos.
 
 Regras não alteram código, hooks ou CI. O arquivo de instrução só muda quando você executa `promote --write` (próxima seção). Uma regra nova não pode substituir as instruções de maior prioridade do usuário.
 
